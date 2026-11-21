@@ -1,22 +1,22 @@
 /**
  * Event Timetable Configuration & Schedule Data
  * ============================================================================
- * Konfiguriert für: GOTEC CLUB KARLSRUHE – 31. OKTOBER 2026
- * "TODAY – NO HALLOWEEN. JUST FINEST TECHNO. 🖤"
+ * Konfiguriert für: GOTEC CLUB KARLSRUHE – 21. NOVEMBER 2026
+ * "TODAY – FACE 2 FACE. 🖤"
  */
 
 export const EVENT_CONFIG = {
   // Eindeutige Event-ID (wird als Präfix für localStorage/sessionStorage verwendet)
-  id: "gotec-techno-2026-10-31",
+  id: "gotec-f2f-2026-11-21",
 
   // 1. Branding & Meta-Tags
   branding: {
     title: "GOTEC",
     typeLabel: "CLUB",
-    subtitle: "31. OKT · GOTEC KARLSRUHE",
+    subtitle: "21. NOV · GOTEC KARLSRUHE",
     shortName: "Gotec Timetable",
-    pageTitle: "Timetable – Gotec Club · 31. Okt 2026",
-    description: "Timetable für Gotec Club Karlsruhe (Mainfloor, Boiler & Køde) – 31. Oktober 2026. 100 % offline nutzbar mit Live-Uhrzeit."
+    pageTitle: "Timetable – Gotec Club · 21. Nov 2026",
+    description: "Timetable für Gotec Club Karlsruhe (Mainfloor, Boiler & Køde) – 21. November 2026. 100 % offline nutzbar mit Live-Uhrzeit."
   },
 
   // 2. Farbschema & Zeitraster (Electric Cyan, Rose & Amber Techno Theme)
@@ -43,17 +43,17 @@ export const EVENT_CONFIG = {
   // Standardmäßig ausgewählter Tag
   defaultDayId: "saturday",
 
-  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 21:00 bis 05:00 Uhr existiert,
+  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 22:00 bis 08:00 Uhr existiert,
   // blendet die App die Tages-Tab-Leiste automatisch aus)
   days: [
     {
       id: "saturday",
       badge: "SA",
       title: "Gotec Club",
-      subtitle: "31. OKT",
-      isoDate: "2026-10-31",
-      startHour: 21,
-      endHour: 5
+      subtitle: "21. NOV",
+      isoDate: "2026-11-21",
+      startHour: 22,
+      endHour: 8
     }
   ],
 
@@ -74,44 +74,44 @@ export const EVENT_CONFIG = {
       supervisoryAuthorityName: "LfDI Baden-Württemberg",
       supervisoryAuthorityUrl: "https://www.baden-wuerttemberg.datenschutz.de/",
       supervisoryAuthorityLabel: "lfdi.baden-wuerttemberg.de",
-      updatedAt: "Oktober 2026"
+      updatedAt: "November 2026"
     }
   }
 };
 
 /**
- * Zeitplan-Daten für GOTEC CLUB (21:00 – 05:00 Uhr)
+ * Zeitplan-Daten für GOTEC CLUB (22:00 – 08:00 Uhr)
  */
 export const SCHEDULE_DATA = {
   saturday: {
     // ========================================================================
-    // MAINFLOOR (21:00 – 05:00)
+    // MAINFLOOR (22:00 – 08:00)
     // ========================================================================
     mainfloor: [
-      { artist: "VSN22", start: "21:00", end: "23:00" },
-      { artist: "OBSCURE SHAPE", start: "23:00", end: "00:30" },
-      { artist: "CALLUSH", start: "00:30", end: "02:00" },
-      { artist: "CHARLIE SPARKS", start: "02:00", end: "03:30" },
-      { artist: "NEEK", start: "03:30", end: "05:00" }
+      { artist: "TELE.TIMMY F2F STELLA MURIEL", start: "22:00", end: "00:00" },
+      { artist: "SAIKA F2F YASMIN REGISFORD", start: "00:00", end: "02:00" },
+      { artist: "KANDER F2F LOLA CERISE", start: "02:00", end: "04:00" },
+      { artist: "DASSTUDACH F2F VINTASH", start: "04:00", end: "06:00" },
+      { artist: "MAHMUT BACAKSIZ F2F RYX", start: "06:00", end: "08:00" }
     ],
 
     // ========================================================================
-    // BOILER (22:00 – 05:00)
+    // BOILER (23:00 – 07:00)
     // ========================================================================
     boiler: [
-      { artist: "BTFL", start: "22:00", end: "00:00" },
-      { artist: "DICE", start: "00:00", end: "01:30" },
-      { artist: "ANTONYM", start: "01:30", end: "03:00" },
-      { artist: "NYRA", start: "03:00", end: "05:00" }
+      { artist: "GUSTAV ORGANO F2F DICE", start: "23:00", end: "01:00" },
+      { artist: "VAGABUND F2F LINUS VILLA", start: "01:00", end: "03:00" },
+      { artist: "3LEEZA F2F KARISH", start: "03:00", end: "05:00" },
+      { artist: "ANNIE F2F BRUNO BRERO", start: "05:00", end: "07:00" }
     ],
 
     // ========================================================================
-    // KØDE (00:00 – 05:00)
+    // KØDE (00:00 – 06:00)
     // ========================================================================
     kode: [
-      { artist: "PØNTI", start: "00:00", end: "01:30" },
-      { artist: "ALBA FRANCH", start: "01:30", end: "03:00" },
-      { artist: "SAIKA", start: "03:00", end: "05:00" }
+      { artist: "VIVI909 F2F NEUF", start: "00:00", end: "02:00" },
+      { artist: "TONI BA F2F CANICHE", start: "02:00", end: "04:00" },
+      { artist: "DANILO FILIPE F2F SONIC RAIN", start: "04:00", end: "06:00" }
     ]
   }
 };
