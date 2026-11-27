@@ -1,21 +1,21 @@
 /**
  * Event Timetable Configuration & Schedule Data
  * ============================================================================
- * Konfiguriert für: HYPER DREAMS – GOTEC CLUB KARLSRUHE (28. NOVEMBER 2026)
+ * Konfiguriert für: TELETECH – GOTEC CLUB KARLSRUHE (27. NOVEMBER 2026)
  */
 
 export const EVENT_CONFIG = {
   // Eindeutige Event-ID (wird als Präfix für localStorage/sessionStorage verwendet)
-  id: "gotec-hyper-dreams-2026-11-28",
+  id: "gotec-teletech-2026-11-27",
 
   // 1. Branding & Meta-Tags
   branding: {
-    title: "HYPER DREAMS",
+    title: "TELETECH",
     typeLabel: "GOTEC",
-    subtitle: "28. NOV · GOTEC KARLSRUHE",
+    subtitle: "27. NOV · GOTEC KARLSRUHE",
     shortName: "Gotec Timetable",
-    pageTitle: "Timetable – Hyper Dreams · Gotec",
-    description: "Timetable für Hyper Dreams im Gotec Club Karlsruhe (Mainfloor & Boiler) – 28. November 2026. 100 % offline nutzbar mit Live-Uhrzeit."
+    pageTitle: "Timetable – Teletech · Gotec",
+    description: "Timetable für Teletech im Gotec Club Karlsruhe (Mainfloor, Boiler & Køde) – 27. November 2026. 100 % offline nutzbar mit Live-Uhrzeit."
   },
 
   // 2. Farbschema & Zeitraster (Electric Cyan, Rose & Amber Techno Theme)
@@ -35,23 +35,24 @@ export const EVENT_CONFIG = {
   // 3. Bühnen / Floors (Reihenfolge von links nach rechts im Grid)
   stages: [
     { id: "mainfloor", name: "Mainfloor", color: "#38BDF8" },
-    { id: "boiler", name: "Boiler", color: "#F59E0B" }
+    { id: "boiler", name: "Boiler", color: "#F59E0B" },
+    { id: "kode", name: "Køde", color: "#EC4899" }
   ],
 
   // Standardmäßig ausgewählter Tag
-  defaultDayId: "saturday",
+  defaultDayId: "friday",
 
-  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 22:00 bis 08:00 Uhr existiert,
+  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 22:00 bis 08:30 Uhr existiert,
   // blendet die App die Tages-Tab-Leiste automatisch aus)
   days: [
     {
-      id: "saturday",
-      badge: "SA",
-      title: "Hyper Dreams",
-      subtitle: "28. NOV",
-      isoDate: "2026-11-28",
+      id: "friday",
+      badge: "FR",
+      title: "Teletech",
+      subtitle: "27. NOV",
+      isoDate: "2026-11-27",
       startHour: 22,
-      endHour: 8
+      endHour: 8.5
     }
   ],
 
@@ -78,28 +79,41 @@ export const EVENT_CONFIG = {
 };
 
 /**
- * Zeitplan-Daten für HYPER DREAMS · GOTEC CLUB (22:00 – 08:00 Uhr)
+ * Zeitplan-Daten für TELETECH · GOTEC CLUB (22:00 – 08:30 Uhr)
  */
 export const SCHEDULE_DATA = {
-  saturday: {
+  friday: {
     // ========================================================================
-    // MAINFLOOR (22:00 – 08:00)
+    // MAINFLOOR (22:00 – 08:30)
     // ========================================================================
     mainfloor: [
-      { artist: "SPORTSCHUH B2B BNZN ANL", start: "22:00", end: "00:00" },
-      { artist: "PØNTI", start: "00:00", end: "02:00" },
-      { artist: "DJ SEXSTASY", start: "02:00", end: "04:00" },
-      { artist: "KALTE LIEBE (SOLO DJ SET)", start: "04:00", end: "06:00" },
-      { artist: "FLOX/EV", start: "06:00", end: "08:00" }
+      { artist: "XIORRO", start: "22:00", end: "00:00" },
+      { artist: "THANDER (THAM B2B KANDER)", start: "00:00", end: "02:30" },
+      { artist: "TRIPTYKH", start: "02:30", end: "04:30" },
+      { artist: "MR. POLSKA (LIVE)", start: "04:30", end: "05:30" },
+      { artist: "MAD DOG", start: "05:30", end: "07:00" },
+      { artist: "KIRSTY", start: "07:00", end: "08:30" }
     ],
 
     // ========================================================================
-    // BOILER (00:00 – 06:00)
+    // BOILER (23:00 – 06:30)
     // ========================================================================
     boiler: [
-      { artist: "ANTIGEN", start: "00:00", end: "02:00" },
-      { artist: "SHOKI287", start: "02:00", end: "04:00" },
-      { artist: "DJ GUESTLIST", start: "04:00", end: "06:00" }
+      { artist: "PANA", start: "23:00", end: "00:30" },
+      { artist: "HANÀ", start: "00:30", end: "02:00" },
+      { artist: "TESTPRESS", start: "02:00", end: "03:30" },
+      { artist: "DJ DRECKISH (LIVE)", start: "03:30", end: "05:00" },
+      { artist: "THISO", start: "05:00", end: "06:30" }
+    ],
+
+    // ========================================================================
+    // KØDE (00:00 – 06:00)
+    // ========================================================================
+    kode: [
+      { artist: "LILLI & EVY", start: "00:00", end: "01:30" },
+      { artist: "TWO GIRLS ONE MOM", start: "01:30", end: "03:00" },
+      { artist: "RIANA HOLLEY", start: "03:00", end: "04:30" },
+      { artist: "STINY STONE", start: "04:30", end: "06:00" }
     ]
   }
 };

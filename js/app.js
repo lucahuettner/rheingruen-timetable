@@ -342,9 +342,9 @@ class TimetableApp {
     if (!day.isoDate) return null;
     const [y, m, d] = day.isoDate.split("-").map(Number);
     if (!y || !m || !d) return null;
-    const start = new Date(y, m - 1, d, day.startHour, 0, 0, 0);
+    const start = new Date(y, m - 1, d, Math.floor(day.startHour), Math.round((day.startHour % 1) * 60), 0, 0);
     const endDayOffset = day.isOvernight ? 1 : 0;
-    const end = new Date(y, m - 1, d + endDayOffset, day.endHour, 0, 0, 0);
+    const end = new Date(y, m - 1, d + endDayOffset, Math.floor(day.endHour), Math.round((day.endHour % 1) * 60), 0, 0);
     return { start, end };
   }
 
