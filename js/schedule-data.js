@@ -99,8 +99,8 @@ export const SCHEDULE_DATA = {
     // ========================================================================
     boiler: [
       { artist: "ANTIGEN", start: "00:00", end: "02:00" },
-      { artist: "SHOKI287", start: "02:00", end: "04:00" },
-      { artist: "DJ GUESTLIST", start: "04:00", end: "06:00" }
+      { artist: "DJ GUESTLIST", start: "02:00", end: "04:00" },
+      { artist: "SHOKI287", start: "04:00", end: "06:00" }
     ],
 
     // ========================================================================
