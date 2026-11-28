@@ -1,7 +1,7 @@
 {
-  "name": "Teletech · Gotec Timetable",
+  "name": "Hyper Dreams · Gotec Timetable",
   "short_name": "Gotec Timetable",
-  "description": "Timetable für Teletech im Gotec Club Karlsruhe (27. November 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
+  "description": "Timetable für Hyper Dreams im Gotec Club Karlsruhe (28. November 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
