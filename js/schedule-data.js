@@ -1,21 +1,21 @@
 /**
  * Event Timetable Configuration & Schedule Data
  * ============================================================================
- * Konfiguriert für: HYPER DREAMS – GOTEC CLUB KARLSRUHE (28. NOVEMBER 2026)
+ * Konfiguriert für: SCHRANZ TILL I DIE SPECIAL – GOTEC CLUB KARLSRUHE (4. DEZEMBER 2026)
  */
 
 export const EVENT_CONFIG = {
   // Eindeutige Event-ID (wird als Präfix für localStorage/sessionStorage verwendet)
-  id: "gotec-hyper-dreams-2026-11-28",
+  id: "gotec-schranz-till-i-die-2026-12-04",
 
   // 1. Branding & Meta-Tags
   branding: {
-    title: "HYPER DREAMS",
+    title: "SCHRANZ TILL I DIE",
     typeLabel: "GOTEC",
-    subtitle: "28. NOV · GOTEC KARLSRUHE",
+    subtitle: "04. DEZ · GOTEC KARLSRUHE",
     shortName: "Gotec Timetable",
-    pageTitle: "Timetable – Hyper Dreams · Gotec",
-    description: "Timetable für Hyper Dreams im Gotec Club Karlsruhe (Mainfloor, Boiler & Køde) – 28. November 2026. 100 % offline nutzbar mit Live-Uhrzeit."
+    pageTitle: "Timetable – Schranz Till I Die · Gotec",
+    description: "Timetable für Schranz Till I Die Special (O.B.I. all night long) im Gotec Club Karlsruhe (Boiler) – 4. Dezember 2026. 100 % offline nutzbar mit Live-Uhrzeit."
   },
 
   // 2. Farbschema & Zeitraster (Electric Cyan, Rose & Amber Techno Theme)
@@ -34,25 +34,23 @@ export const EVENT_CONFIG = {
 
   // 3. Bühnen / Floors (Reihenfolge von links nach rechts im Grid)
   stages: [
-    { id: "mainfloor", name: "Mainfloor", color: "#38BDF8" },
-    { id: "boiler", name: "Boiler", color: "#F59E0B" },
-    { id: "kode", name: "Køde", color: "#EC4899" }
+    { id: "boiler", name: "Boiler", color: "#F59E0B" }
   ],
 
   // Standardmäßig ausgewählter Tag
-  defaultDayId: "saturday",
+  defaultDayId: "friday",
 
-  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 22:00 bis 07:30 Uhr existiert,
+  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 22:00 bis 07:00 Uhr existiert,
   // blendet die App die Tages-Tab-Leiste automatisch aus)
   days: [
     {
-      id: "saturday",
-      badge: "SA",
-      title: "Hyper Dreams",
-      subtitle: "28. NOV",
-      isoDate: "2026-11-28",
+      id: "friday",
+      badge: "FR",
+      title: "Schranz Till I Die",
+      subtitle: "04. DEZ",
+      isoDate: "2026-12-04",
       startHour: 22,
-      endHour: 7.5
+      endHour: 7
     }
   ],
 
@@ -79,35 +77,19 @@ export const EVENT_CONFIG = {
 };
 
 /**
- * Zeitplan-Daten für HYPER DREAMS · GOTEC CLUB (22:00 – 07:30 Uhr)
+ * Zeitplan-Daten für SCHRANZ TILL I DIE SPECIAL · GOTEC CLUB (22:00 – 07:00 Uhr)
  */
 export const SCHEDULE_DATA = {
-  saturday: {
+  friday: {
     // ========================================================================
-    // MAINFLOOR (22:00 – 07:30)
-    // ========================================================================
-    mainfloor: [
-      { artist: "TELETIMMY", start: "22:00", end: "00:00" },
-      { artist: "PØNTI", start: "00:00", end: "02:00" },
-      { artist: "DJ SEXSTASY", start: "02:00", end: "04:00" },
-      { artist: "KALTE LIEBE (SOLO DJ SET)", start: "04:00", end: "05:30" },
-      { artist: "FLOX/EV", start: "05:30", end: "07:30" }
-    ],
-
-    // ========================================================================
-    // BOILER (00:00 – 06:00)
+    // BOILER (22:00 – 07:00) · O.B.I. ALL NIGHT LONG
     // ========================================================================
     boiler: [
-      { artist: "ANTIGEN", start: "00:00", end: "02:00" },
-      { artist: "DJ GUESTLIST", start: "02:00", end: "04:00" },
-      { artist: "SHOKI287", start: "04:00", end: "06:00" }
-    ],
-
-    // ========================================================================
-    // KØDE (23:00 – 05:00)
-    // ========================================================================
-    kode: [
-      { artist: "DJ SPORTSCHUH B2B BNZN", start: "23:00", end: "05:00" }
+      { artist: "ATMOSPHERE SET", start: "22:00", end: "23:00" },
+      { artist: "O.B.I. B2B OBSCURE SHAPE", start: "23:00", end: "01:00" },
+      { artist: "O.B.I.", start: "01:00", end: "03:00" },
+      { artist: "O.B.I. B2B GOLPE", start: "03:00", end: "05:00" },
+      { artist: "O.B.I. B2B PRAKAS", start: "05:00", end: "07:00" }
     ]
   }
 };
