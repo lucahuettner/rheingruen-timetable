@@ -3,7 +3,7 @@
  * Cache-First Strategy with Network Fallback
  */
 
-const CACHE_NAME = "timetable-pwa-v56";
+const CACHE_NAME = "timetable-pwa-v57";
 
 const PRECACHE_ASSETS = [
   "./",

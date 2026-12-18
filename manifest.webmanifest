@@ -1,7 +1,7 @@
 {
-  "name": "Schranz Till I Die · Gotec Timetable",
-  "short_name": "Gotec Timetable",
-  "description": "Timetable für Schranz Till I Die Special im Gotec Club Karlsruhe (4. Dezember 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
+  "name": "UNREAL x STUTYARD · Timetable",
+  "short_name": "UNREAL Timetable",
+  "description": "Timetable für UNREAL x STUTYARD in der Messe Stuttgart (18. Dezember 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
