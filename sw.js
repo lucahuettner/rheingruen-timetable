@@ -3,7 +3,7 @@
  * Cache-First Strategy with Network Fallback
  */
 
-const CACHE_NAME = "timetable-pwa-v57";
+const CACHE_NAME = "timetable-pwa-v58";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   "./css/style.css",
   "./js/schedule-data.js",
   "./js/app.js",
+  "./js/vendor/qrcode.js",
   "./manifest.webmanifest",
   "./fonts/space-grotesk-latin.woff2",
   "./fonts/barlow-latin-400.woff2",

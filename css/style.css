@@ -1893,8 +1893,43 @@ body.is-dragging-timetable .stage-headers-list {
   color: var(--neon-green);
 }
 
-#privacy-modal {
+#privacy-modal,
+#share-modal {
   z-index: 20000;
+}
+
+.share-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.share-qr-wrap {
+  width: min(260px, 70vw);
+  aspect-ratio: 1;
+  padding: 12px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.share-qr-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.share-url {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  word-break: break-all;
+  text-align: center;
+}
+
+.share-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .privacy-modal-sheet {

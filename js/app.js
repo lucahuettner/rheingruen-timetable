@@ -1,3 +1,5 @@
+import qrcode from "./vendor/qrcode.js";
+
 /**
  * Configurable Event Timetable PWA - Main Application Logic
  * Responsive Multi-Stage Grid, Real-Time Now-Line, Offline Support & Favorites
@@ -260,6 +262,10 @@ class TimetableApp {
       footerItems.push(`<button type="button" class="btn-mini-textlink btn-footer-privacy">Datenschutz</button>`);
     }
 
+    if (this.config.share?.enabled && this.config.share.url) {
+      footerItems.push(`<button type="button" class="btn-mini-textlink btn-footer-share">Teilen</button>`);
+    }
+
     const footerHtml = footerItems.join('<span class="mini-links-sep">·</span>');
     document.querySelectorAll(".timetable-footer-inner").forEach((container) => {
       container.innerHTML = footerHtml;
@@ -477,6 +483,7 @@ class TimetableApp {
     this.waitingWorker = null;
 
     // Privacy Modal
+    this.shareModal = document.getElementById("share-modal");
     this.privacyModal = document.getElementById("privacy-modal");
     this.privacyModalBackdrop = document.getElementById("privacy-modal-backdrop");
     this.privacyModalCloseBtn = document.getElementById("privacy-modal-close-btn");
@@ -682,6 +689,17 @@ class TimetableApp {
       this.privacyModalBackdrop.addEventListener("click", () => this.closePrivacyModal());
     }
 
+    // Share / QR Modal Handlers
+    document.querySelectorAll(".btn-footer-share").forEach((btn) => {
+      btn.addEventListener("click", () => this.openShareModal());
+    });
+    document.getElementById("share-modal-close-btn")?.addEventListener("click", () => this.closeShareModal());
+    document.getElementById("share-modal-backdrop")?.addEventListener("click", () => this.closeShareModal());
+    document.getElementById("btn-share-copy")?.addEventListener("click", () => this.copyShareUrl());
+    document.getElementById("btn-share-native")?.addEventListener("click", () => {
+      navigator.share({ title: this.config.branding?.pageTitle, url: this.config.share.url }).catch(() => {});
+    });
+
     // Desktop Stage Scroll Buttons
     if (this.btnScrollStagesLeft) {
       this.btnScrollStagesLeft.addEventListener("click", () => {
@@ -699,6 +717,10 @@ class TimetableApp {
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (this.shareModal && !this.shareModal.classList.contains("hidden")) {
+          this.closeShareModal();
+          return;
+        }
         if (this.privacyModal && !this.privacyModal.classList.contains("hidden")) {
           this.closePrivacyModal();
           return;
@@ -1625,6 +1647,43 @@ class TimetableApp {
       if (!isPrivacyOpen && !isActOpen) {
         document.body.style.overflow = "";
       }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Share / QR Modal
+  // --------------------------------------------------------------------------
+  openShareModal() {
+    const url = this.config.share?.url;
+    if (!this.shareModal || !url) return;
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    document.getElementById("share-qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    document.getElementById("share-url").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    document.getElementById("btn-share-native")?.classList.toggle("hidden", !navigator.share);
+    this.shareModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  closeShareModal() {
+    if (!this.shareModal) return;
+    this.shareModal.classList.add("hidden");
+    const isActOpen = this.actModal && !this.actModal.classList.contains("hidden");
+    const isPrivacyOpen = this.privacyModal && !this.privacyModal.classList.contains("hidden");
+    if (!isActOpen && !isPrivacyOpen) document.body.style.overflow = "";
+  }
+
+  async copyShareUrl() {
+    const btn = document.getElementById("btn-share-copy");
+    try {
+      await navigator.clipboard.writeText(this.config.share.url);
+      if (btn) {
+        btn.textContent = "Kopiert ✓";
+        setTimeout(() => { btn.textContent = "Link kopieren"; }, 1800);
+      }
+    } catch (e) {
+      console.warn("Copy failed", e);
     }
   }
 

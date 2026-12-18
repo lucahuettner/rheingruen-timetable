@@ -59,6 +59,12 @@ export const EVENT_CONFIG = {
     enabled: false
   },
 
+  // 5b. Teilen-Button (QR-Code) im Footer
+  share: {
+    enabled: true,
+    url: "https://hive.huettner.dev/"
+  },
+
   // 6. Footer-Credits & Datenschutzerklärung
   legal: {
     creditsLabel: "Gebaut von @da_lucaaa ↗",

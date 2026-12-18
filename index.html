@@ -325,6 +325,27 @@
       </div>
     </div>
 
+    <!-- Share / QR Code Modal -->
+    <div id="share-modal" class="act-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="act-modal-backdrop" id="share-modal-backdrop"></div>
+      <div class="act-modal-sheet privacy-modal-sheet">
+        <div class="modal-drag-handle" aria-hidden="true"></div>
+        <button class="modal-close-btn" id="share-modal-close-btn" aria-label="Schließen">✕</button>
+        <div class="modal-header">
+          <div class="modal-stage-badge" style="background:color-mix(in srgb, var(--neon-green) 15%, transparent);color:var(--neon-green);">TEILEN</div>
+          <h2 class="modal-artist" id="share-modal-title">Timetable teilen</h2>
+        </div>
+        <div class="modal-body share-modal-body">
+          <div class="share-qr-wrap" id="share-qr" role="img" aria-label="QR-Code zur Timetable-Webseite"></div>
+          <div class="share-url" id="share-url"></div>
+        </div>
+        <div class="modal-footer privacy-modal-footer share-modal-actions">
+          <button id="btn-share-copy" class="btn-confirm-privacy" type="button">Link kopieren</button>
+          <button id="btn-share-native" class="btn-confirm-privacy hidden" type="button">Teilen …</button>
+        </div>
+      </div>
+    </div>
+
     <!-- PWA Update Available Toast -->
     <div id="pwa-update-toast" class="pwa-update-toast hidden" role="alert" aria-live="polite">
       <div class="update-toast-body">
