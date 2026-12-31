@@ -1,7 +1,7 @@
 {
-  "name": "UNREAL x STUTYARD · Timetable",
-  "short_name": "UNREAL Timetable",
-  "description": "Timetable für UNREAL x STUTYARD in der Messe Stuttgart (18. Dezember 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
+  "name": "Gotec NYE · Timetable",
+  "short_name": "Gotec Timetable",
+  "description": "Timetable für Gotec NYE im Gotec Club Karlsruhe (31. Dezember 2026). Funktioniert 100 % offline mit Live-Uhrzeitanzeige.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

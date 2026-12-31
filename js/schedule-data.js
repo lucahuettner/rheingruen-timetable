@@ -1,29 +1,30 @@
 /**
  * Event Timetable Configuration & Schedule Data
  * ============================================================================
- * Konfiguriert für: UNREAL x STUTYARD – MESSE STUTTGART (18. DEZEMBER 2026)
+ * Konfiguriert für: GOTEC NYE – GOTEC CLUB KARLSRUHE (31. DEZEMBER 2026)
+ * "Last dance. New year. Same madness. 🖤"
  */
 
 export const EVENT_CONFIG = {
   // Eindeutige Event-ID (wird als Präfix für localStorage/sessionStorage verwendet)
-  id: "unreal-stutyard-2026-12-18",
+  id: "gotec-nye-2026-12-31",
 
   // 1. Branding & Meta-Tags
   branding: {
-    title: "UNREAL",
-    typeLabel: "× STUTYARD",
-    subtitle: "18. DEZ · MESSE STUTTGART",
-    shortName: "UNREAL Timetable",
-    pageTitle: "Timetable – UNREAL x STUTYARD · Messe Stuttgart",
-    description: "Timetable für UNREAL x STUTYARD in der Messe Stuttgart – 18. Dezember 2026. 100 % offline nutzbar mit Live-Uhrzeit."
+    title: "GOTEC",
+    typeLabel: "NYE",
+    subtitle: "31. DEZ · GOTEC KARLSRUHE",
+    shortName: "Gotec Timetable",
+    pageTitle: "Timetable – Gotec NYE · 31. Dez 2026",
+    description: "Timetable für Gotec NYE im Gotec Club Karlsruhe (Mainfloor / Schranz, Boiler / Bounce & Cube / Speedhouse) – 31. Dezember 2026. 100 % offline nutzbar mit Live-Uhrzeit."
   },
 
-  // 2. Farbschema & Zeitraster (Unreal Crimson & Obsidian Hard Techno Theme)
+  // 2. Farbschema & Zeitraster (Electric Cyan, Amber & Pink Techno Theme)
   theme: {
-    accentColor: "#FF1E27",        // Unreal Crimson Accent
-    accentContrast: "#FFFFFF",     // Kontrast-Textfarbe auf Haupt-Akzentfarbe
+    accentColor: "#38BDF8",        // Electric Cyan Accent
+    accentContrast: "#000000",     // Kontrast-Textfarbe auf Haupt-Akzentfarbe
     secondaryColor: "#E2E8F0",     // Chrome / Silver
-    favoriteColor: "#FF1E27",      // Farbe für Favoriten-Herzen
+    favoriteColor: "#F43F5E",      // Farbe für Favoriten-Herzen
     bgBlack: "#060608",            // App-Außenhintergrund (Deep Obsidian)
     bgDark: "#0A0B0E",             // Haupt-Hintergrund (Industrial Carbon)
     bgSurface: "#111318",          // Header & Listen-Karten
@@ -34,23 +35,25 @@ export const EVENT_CONFIG = {
 
   // 3. Bühnen / Floors (Reihenfolge von links nach rechts im Grid)
   stages: [
-    { id: "mainstage", name: "Mainstage", color: "#FF1E27" }
+    { id: "mainfloor", name: "Mainfloor / Schranz", color: "#38BDF8" },
+    { id: "boiler", name: "Boiler / Bounce", color: "#F59E0B" },
+    { id: "cube", name: "Cube / Speedhouse", color: "#EC4899" }
   ],
 
   // Standardmäßig ausgewählter Tag
-  defaultDayId: "friday",
+  defaultDayId: "thursday",
 
-  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 21:00 bis 08:00 Uhr existiert,
+  // 4. Event-Tage (Da nur 1 durchgehendes Nacht-Event von 23:59 bis 10:00 Uhr existiert,
   // blendet die App die Tages-Tab-Leiste automatisch aus)
   days: [
     {
-      id: "friday",
-      badge: "FR",
-      title: "UNREAL x STUTYARD",
-      subtitle: "18. DEZ",
-      isoDate: "2026-12-18",
-      startHour: 21,
-      endHour: 8
+      id: "thursday",
+      badge: "DO",
+      title: "Gotec NYE",
+      subtitle: "31. DEZ",
+      isoDate: "2026-12-31",
+      startHour: 23.5,
+      endHour: 10
     }
   ],
 
@@ -83,21 +86,36 @@ export const EVENT_CONFIG = {
 };
 
 /**
- * Zeitplan-Daten für UNREAL x STUTYARD · MESSE STUTTGART (21:00 – 08:00 Uhr)
+ * Zeitplan-Daten für GOTEC NYE (23:59 – 10:00 Uhr)
  */
 export const SCHEDULE_DATA = {
-  friday: {
+  thursday: {
     // ========================================================================
-    // MAINSTAGE (21:00 – 08:00)
+    // MAINFLOOR / SCHRANZ (23:59 – 10:00)
     // ========================================================================
-    mainstage: [
-      { artist: "EMILIJA", start: "21:00", end: "23:00" },
-      { artist: "JOHANNES SCHUSTER", start: "23:00", end: "00:30" },
-      { artist: "NOVAH", start: "00:30", end: "02:00" },
-      { artist: "NICO MORENO", start: "02:00", end: "03:00" },
-      { artist: "KUKO (LIVE)", start: "03:00", end: "04:30" },
-      { artist: "WINSON", start: "04:30", end: "06:00" },
-      { artist: "A.N.I", start: "06:00", end: "08:00" }
+    mainfloor: [
+      { artist: "IN FURCHT", start: "23:59", end: "02:00" },
+      { artist: "OBSCURE SHAPE", start: "02:00", end: "04:00" },
+      { artist: "SVETEC B2B GOLPE", start: "04:00", end: "06:00" },
+      { artist: "NOISE NOT WAR", start: "06:00", end: "08:00" },
+      { artist: "SECRET ARTIST", start: "08:00", end: "10:00" }
+    ],
+
+    // ========================================================================
+    // BOILER / BOUNCE (01:00 – 07:00)
+    // ========================================================================
+    boiler: [
+      { artist: "NYRA", start: "01:00", end: "03:00" },
+      { artist: "TRANCY", start: "03:00", end: "05:00" },
+      { artist: "GUSTAV ORGANO", start: "05:00", end: "07:00" }
+    ],
+
+    // ========================================================================
+    // CUBE / SPEEDHOUSE (01:00 – 08:00)
+    // ========================================================================
+    cube: [
+      { artist: "FABIENRAU", start: "01:00", end: "02:00" },
+      { artist: "DJ SPORTSCHUH (ANL)", start: "02:00", end: "08:00" }
     ]
   }
 };
